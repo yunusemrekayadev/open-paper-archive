@@ -16,9 +16,17 @@ def adb(*args: str) -> str:
     return subprocess.check_output([ADB, *args], text=True, encoding="utf-8", timeout=25)
 
 
-def visible(label: str, timeout: float = 45) -> ET.Element:
+def scroll_forward() -> None:
+    sizes = re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))
+    width, height = map(int, sizes[-1])
+    center = str(width // 2)
+    adb("shell", "input", "swipe", center, str(height * 3 // 4), center, str(height * 2 // 5), "350")
+
+
+def visible(label: str, *, scroll: bool = False, timeout: float = 45) -> ET.Element:
     deadline = time.monotonic() + timeout
     last = []
+    scrolls = 0
     while time.monotonic() < deadline:
         try:
             adb("shell", "uiautomator", "dump", DUMP)
@@ -33,12 +41,16 @@ def visible(label: str, timeout: float = 45) -> ET.Element:
                     return node
         except (subprocess.SubprocessError, ET.ParseError):
             pass
+        else:
+            if scroll and scrolls < 4:
+                scroll_forward()
+                scrolls += 1
         time.sleep(0.5)
     raise AssertionError(f"Screen did not show {label!r}. Visible texts: {last}")
 
 
-def touch(label: str) -> None:
-    node = visible(label)
+def touch(label: str, *, scroll: bool = False) -> None:
+    node = visible(label, scroll=scroll)
     bounds = list(map(int, re.findall(r"-?\d+", node.attrib["bounds"])))
     left, top, right, bottom = bounds
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
@@ -52,7 +64,7 @@ def launch() -> None:
 def main() -> None:
     launch()
     visible("Open research")
-    visible("The state of OA: a large-scale analysis of the prevalence and impact of Open Access articles")
+    visible("Results · 6")
     touch("Settings")
     touch("Türkçe")
     visible("Ayarlar")
@@ -60,9 +72,10 @@ def main() -> None:
     adb("shell", "input", "keyevent", "4")
     visible("Açık araştırma")
     touch("Araştırma verileri")
-    touch("Bilimsel veri yönetimi için FAIR ilkeleri")
-    visible("Açık erişimli makaleyi oku")
-    touch("Okuma listesine kaydet")
+    visible("Sonuçlar · 1", scroll=True)
+    touch("Bilimsel veri yönetimi için FAIR ilkeleri", scroll=True)
+    visible("Açık erişimli makaleyi oku", scroll=True)
+    touch("Okuma listesine kaydet", scroll=True)
     visible("Okuma listesinden kaldır")
     adb("shell", "am", "force-stop", PACKAGE)
     launch()
