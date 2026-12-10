@@ -1,0 +1,92 @@
+[
+  {
+    "id": "fair-principles",
+    "title": {
+      "en": "The FAIR Guiding Principles for scientific data management and stewardship",
+      "tr": "Bilimsel veri yönetimi için FAIR ilkeleri"
+    },
+    "summary": {
+      "en": "Introduces principles for publishing research data that people and software can find, access, combine, and reuse.",
+      "tr": "Araştırma verilerinin insanlar ve yazılımlar tarafından bulunması, erişilmesi, birleştirilmesi ve yeniden kullanılması için ilkeler sunar."
+    },
+    "authors": "Mark D. Wilkinson et al.",
+    "year": 2016,
+    "topic": "data",
+    "doi": "10.1038/sdata.2016.18"
+  },
+  {
+    "id": "scientific-computing",
+    "title": {
+      "en": "Best Practices for Scientific Computing",
+      "tr": "Bilimsel hesaplama için iyi uygulamalar"
+    },
+    "summary": {
+      "en": "Practical advice for writing reliable research software with automation, version control, testing, and code review.",
+      "tr": "Otomasyon, sürüm kontrolü, test ve kod incelemesiyle güvenilir araştırma yazılımları geliştirmek için öneriler sunar."
+    },
+    "authors": "Greg Wilson et al.",
+    "year": 2014,
+    "topic": "computing",
+    "doi": "10.1371/journal.pbio.1001745"
+  },
+  {
+    "id": "reproducible-research",
+    "title": {
+      "en": "Ten Simple Rules for Reproducible Computational Research",
+      "tr": "Yeniden üretilebilir hesaplamalı araştırma için on basit kural"
+    },
+    "summary": {
+      "en": "Explains how to record analysis steps, inputs, parameters, and program versions so computational results can be reproduced.",
+      "tr": "Hesaplamalı sonuçların yeniden üretilmesi için analiz adımlarını, girdileri, parametreleri ve yazılım sürümlerini kaydetmeyi açıklar."
+    },
+    "authors": "Geir Kjetil Sandve et al.",
+    "year": 2013,
+    "topic": "computing",
+    "doi": "10.1371/journal.pcbi.1003285"
+  },
+  {
+    "id": "open-access",
+    "title": {
+      "en": "The state of OA: a large-scale analysis of the prevalence and impact of Open Access articles",
+      "tr": "Açık erişimin durumu: yayınların yaygınlığı ve etkisi"
+    },
+    "summary": {
+      "en": "Measures how widely open access articles are available and examines their citation patterns across research samples.",
+      "tr": "Açık erişimli makalelerin yaygınlığını ölçer ve araştırma örneklemlerinde atıf örüntülerini inceler."
+    },
+    "authors": "Heather Piwowar et al.",
+    "year": 2018,
+    "topic": "publishing",
+    "doi": "10.7717/peerj.4375"
+  },
+  {
+    "id": "good-enough",
+    "title": {
+      "en": "Good enough practices in scientific computing",
+      "tr": "Bilimsel hesaplamada uygulanabilir yöntemler"
+    },
+    "summary": {
+      "en": "Offers a starting point for organizing research data, software, projects, and collaboration.",
+      "tr": "Araştırma verilerini, yazılımları, projeleri ve ekip çalışmasını düzenlemek için uygulanabilir bir başlangıç sunar."
+    },
+    "authors": "Greg Wilson et al.",
+    "year": 2017,
+    "topic": "computing",
+    "doi": "10.1371/journal.pcbi.1005510"
+  },
+  {
+    "id": "open-development",
+    "title": {
+      "en": "Ten Simple Rules for the Open Development of Scientific Software",
+      "tr": "Bilimsel yazılımı açık geliştirmek için on basit kural"
+    },
+    "summary": {
+      "en": "Describes collaboration and maintenance practices for building scientific software in the open.",
+      "tr": "Bilimsel yazılımları açık geliştirmek için iş birliği ve bakım uygulamalarını açıklar."
+    },
+    "authors": "Andreas Prlić and James B. Procter",
+    "year": 2012,
+    "topic": "computing",
+    "doi": "10.1371/journal.pcbi.1002802"
+  }
+]

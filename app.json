@@ -1,25 +1,9 @@
 {
   "expo": {
-    "name": "open-paper-archive",
-    "slug": "open-paper-archive",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "name":"Open Paper Archive","slug":"open-paper-archive","version":"1.0.0","scheme":"openpapers",
+    "userInterfaceStyle":"automatic",
+    "ios":{"bundleIdentifier":"dev.yunusemrekaya.openpapers","supportsTablet":true},
+    "android":{"package":"dev.yunusemrekaya.openpapers","allowBackup":false},
+    "plugins":["expo-router","expo-secure-store"]
   }
 }

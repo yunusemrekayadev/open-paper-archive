@@ -1,0 +1,29 @@
+services:
+  search:
+    image: opensearchproject/opensearch:3.10.1
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms640m -Xmx640m"
+    ports:
+      - "127.0.0.1:19219:9200"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - index:/usr/share/opensearch/data
+  objects:
+    image: rustfs/rustfs:1.0.7
+    environment:
+      RUSTFS_ACCESS_KEY: "${AWS_ACCESS_KEY_ID:?Run fixture setup}"
+      RUSTFS_SECRET_KEY: "${AWS_SECRET_ACCESS_KEY:?Run fixture setup}"
+      RUSTFS_CONSOLE_ENABLE: "false"
+    ports:
+      - "127.0.0.1:19019:9000"
+    volumes:
+      - library:/data
+volumes:
+  index:
+  library:
